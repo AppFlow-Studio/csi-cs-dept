@@ -3,10 +3,27 @@
 import React, { useState, useEffect, useMemo, Suspense } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { useSearchParams } from 'next/navigation';
-import { Search, Filter, BookOpen, X, Calendar, Map as MapIcon, ExternalLink, ArrowRight } from 'lucide-react';
+import { Search, Filter, BookOpen, X, Calendar, Map as MapIcon, ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 import { allCourses } from '@/data/courses';
 import type { Course } from '@/data/types';
+import ExternalLink from '@/components/resources/external-link';
+
+// Links shown in the banner at the top of the page
+const courseResources = [
+    {
+        title: 'Computer Science Course Schedule',
+        description: 'Search for current semester courses across CUNY using Global Search Tool',
+        href: 'https://globalsearch.cuny.edu/CFGlobalSearchTool/search.jsp',
+        icon: Calendar,
+    },
+    {
+        title: 'Sample Degree Milestone Map',
+        description: 'A sample roadmap for Computer Science students at CSI',
+        href: 'https://csi-cs-department.gitbook.io/cs-internship-handbook/college-of-staten-island-computer-science-department/college-of-staten-island-computer-science-department',
+        icon: MapIcon,
+    },
+];
 
 // Hue steps from green to indigo as the level rises (white text passes WCAG AA contrast on all)
 const levelColors: Record<string, string> = {
@@ -167,96 +184,42 @@ function CoursesPageContent() {
             {/* Visually hidden H1 for accessibility */}
             <h1 className="sr-only">Computer Science Course Catalog - CSI</h1>
 
-            {/* --- Quick Links Section --- */}
-            <section className="bg-gradient-to-br from-blue-600 via-blue-700 to-cyan-700 text-white pb-8 md:pb-12 pt-24">
-                <div className="max-w-[1600px] mx-auto px-6">
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.6 }}
-                        className="max-w-7xl mx-auto"
+            {/* --- Course Resources: compact banner in the CSI logo blue (dark text, since white fails contrast on it) --- */}
+            <section aria-labelledby="course-resources-heading" className="bg-[#8AC2EB] pb-6 pt-24">
+                <div className="mx-auto max-w-7xl px-6">
+                    <h2
+                        id="course-resources-heading"
+                        className="mb-4 flex items-center justify-center gap-2 text-xl font-bold text-slate-900 md:text-2xl"
                     >
-                        <div className="flex items-center gap-3 mb-8 justify-center">
-                            <div className="p-2 bg-white/20 rounded-lg backdrop-blur-sm">
-                                <BookOpen size={24} aria-hidden="true" />
-                            </div>
-                            <h2 className="text-2xl md:text-3xl font-bold">Course Resources</h2>
-                        </div>
+                        <BookOpen size={22} aria-hidden="true" />
+                        Course Resources
+                    </h2>
 
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            {/* CS Class Schedule Link */}
-                            <motion.a
-                                href="https://globalsearch.cuny.edu/CFGlobalSearchTool/search.jsp"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label="Computer Science Course Schedule (opens in new tab)"
-                                initial={{ opacity: 0, x: -20 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                transition={{ duration: 0.5, delay: 0.2 }}
-                                whileHover={{ scale: 1.02, y: -4 }}
-                                whileTap={{ scale: 0.98 }}
-                                className="group relative bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-6 hover:bg-white/20 hover:border-white/30 transition-all duration-300 overflow-hidden focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-blue-700"
-                            >
-                                {/* Background gradient on hover */}
-                                <div className="absolute inset-0 bg-gradient-to-br from-white/0 to-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-
-                                <div className="relative z-10 flex items-start gap-4">
-                                    <div className="p-3 bg-white/20 rounded-xl group-hover:bg-white/30 transition-colors shrink-0">
-                                        <Calendar size={24} className="text-white" aria-hidden="true" />
-                                    </div>
-                                    <div className="flex-1 min-w-0">
-                                        <h3 className="font-bold text-xl mb-2 group-hover:text-blue-100 transition-colors">
-                                            Computer Science Course Schedule
-                                        </h3>
-                                        <p className="text-lg text-blue-100 mb-3">
-                                            Search for current semester courses across CUNY using Global Search Tool
-                                        </p>
-                                        <div className="flex items-center gap-2 text-lg font-medium text-white/90 group-hover:text-white transition-colors">
-                                            <span>View Schedule</span>
-                                            <ExternalLink size={16} className="group-hover:translate-x-1 transition-transform" aria-hidden="true" />
-                                        </div>
-                                    </div>
-                                    <ArrowRight size={20} className="text-white/60 group-hover:text-white group-hover:translate-x-1 transition-all shrink-0" aria-hidden="true" />
-                                </div>
-                            </motion.a>
-
-                            {/* Sample Degree Milestone Map Link */}
-                            <motion.a
-                                href="https://csi-cs-department.gitbook.io/cs-internship-handbook/college-of-staten-island-computer-science-department/college-of-staten-island-computer-science-department"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label="Sample Degree Milestone Map (opens in new tab)"
-                                initial={{ opacity: 0, x: 20 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                transition={{ duration: 0.5, delay: 0.3 }}
-                                whileHover={{ scale: 1.02, y: -4 }}
-                                whileTap={{ scale: 0.98 }}
-                                className="group relative bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-6 hover:bg-white/20 hover:border-white/30 transition-all duration-300 overflow-hidden focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-blue-700"
-                            >
-                                {/* Background gradient on hover */}
-                                <div className="absolute inset-0 bg-gradient-to-br from-white/0 to-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-
-                                <div className="relative z-10 flex items-start gap-4">
-                                    <div className="p-3 bg-white/20 rounded-xl group-hover:bg-white/30 transition-colors shrink-0">
-                                        <MapIcon size={24} className="text-white" aria-hidden="true" />
-                                    </div>
-                                    <div className="flex-1 min-w-0">
-                                        <h3 className="font-bold text-xl mb-2 group-hover:text-blue-100 transition-colors">
-                                            Sample Degree Milestone Map
-                                        </h3>
-                                        <p className="text-lg text-blue-100 mb-3">
-                                            A sample roadmap for Computer Science students at CSI
-                                        </p>
-                                        <div className="flex items-center gap-2 text-lg font-medium text-white/90 group-hover:text-white transition-colors">
-                                            <span>View Map</span>
-                                            <ExternalLink size={16} className="group-hover:translate-x-1 transition-transform" aria-hidden="true" />
-                                        </div>
-                                    </div>
-                                    <ArrowRight size={20} className="text-white/60 group-hover:text-white group-hover:translate-x-1 transition-all shrink-0" aria-hidden="true" />
-                                </div>
-                            </motion.a>
-                        </div>
-                    </motion.div>
+                    <ul className="grid gap-3 md:grid-cols-2">
+                        {courseResources.map(({ title, description, href, icon: Icon }) => (
+                            <li key={href}>
+                                <ExternalLink
+                                    href={href}
+                                    className="group flex h-full items-center gap-4 rounded-xl bg-white px-5 py-4 shadow-sm transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+                                >
+                                    <span className="shrink-0 rounded-lg bg-[#8AC2EB]/25 p-2.5 text-[#0369A1]">
+                                        <Icon size={22} aria-hidden="true" />
+                                    </span>
+                                    <span className="min-w-0 flex-1">
+                                        <span className="block font-bold text-slate-900 transition-colors group-hover:text-[#0369A1]">
+                                            {title}
+                                        </span>
+                                        <span className="block text-sm text-slate-600">{description}</span>
+                                    </span>
+                                    <ArrowUpRight
+                                        size={18}
+                                        aria-hidden="true"
+                                        className="shrink-0 text-slate-400 transition-colors group-hover:text-[#0369A1]"
+                                    />
+                                </ExternalLink>
+                            </li>
+                        ))}
+                    </ul>
                 </div>
             </section>
 
