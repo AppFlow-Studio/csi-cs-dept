@@ -25,15 +25,16 @@ const courseResources = [
     },
 ];
 
-// Hue steps from green to indigo as the level rises (white text passes WCAG AA contrast on all)
+// Muted pastels, one per level, each with a slightly darker border of the same hue
+// (cards use dark text, which passes WCAG AA contrast on all of these)
 const levelColors: Record<string, string> = {
-    "100": "bg-emerald-800",
-    "200": "bg-teal-800",
-    "300": "bg-cyan-800",
-    "400": "bg-blue-800",
-    "700": "bg-indigo-900",
+    "100": "bg-[#F2EADB] border-[#E2D4BA]", // sand
+    "200": "bg-[#E4EBDF] border-[#CBD8C2]", // sage
+    "300": "bg-[#E1E9F0] border-[#C7D5E2]", // mist blue
+    "400": "bg-[#E8E4EF] border-[#D2CBDF]", // lavender grey
+    "700": "bg-[#F0E2E2] border-[#DEC6C6]", // dusty rose
     // ISI is a separate subject track, so it stays neutral rather than joining the ladder
-    "ISI": "bg-slate-700",
+    "ISI": "bg-[#ECEBE9] border-[#D6D3D1]", // warm grey
 };
 
 const levelKey = [
@@ -59,7 +60,7 @@ const CourseCard = ({ course, isProjectMode }: { course: Course, isProjectMode: 
 
     const targetLink = (isProjectMode && course.projectHref) ? course.projectHref : course.href;
 
-    const getColor = () => levelColors[course.level] ?? "bg-slate-800";
+    const getColor = () => levelColors[course.level] ?? "bg-slate-100 border-slate-200";
 
     return (
         <Link
@@ -75,15 +76,15 @@ const CourseCard = ({ course, isProjectMode }: { course: Course, isProjectMode: 
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.3 }}
                 whileHover={{ y: -8, transition: { duration: 0.2 } }}
-                className={`group flex h-full min-h-44 cursor-pointer flex-col items-center gap-2 rounded-xl p-5 text-center shadow-md transition-shadow duration-300 hover:shadow-2xl ${getColor()}`}
+                className={`group flex h-full min-h-44 cursor-pointer flex-col items-center gap-2 rounded-xl border p-5 text-center shadow-sm transition-shadow duration-300 hover:shadow-lg ${getColor()}`}
             >
                 {/* Line 1: course number */}
-                <span className="text-3xl font-extrabold tracking-wide text-white">
+                <span className="text-3xl font-extrabold tracking-wide text-slate-900">
                     {course.code}
                 </span>
 
                 {/* Middle: course title */}
-                <h4 className="my-auto text-lg font-semibold leading-snug text-white">
+                <h4 className="my-auto text-lg font-semibold leading-snug text-slate-700">
                     {course.title}
                 </h4>
             </motion.div>

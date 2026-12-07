@@ -106,21 +106,27 @@ export default function NavbarEdu() {
 
                         {/* Right: Contact Info + Search */}
                         <div className="flex items-center gap-2">
-                            {/* Compact Contact Info - Desktop only */}
-                            <div className="hidden xl:flex items-center gap-2 bg-[#0369A1] text-white px-2 py-1 rounded-lg text-[13px]">
-                                <div className="flex items-center gap-1">
+                            {/* Compact Contact Info - wide screens only; the full-width bar below is used under 1536px */}
+                            <div className="hidden 2xl:flex items-center gap-2 whitespace-nowrap bg-[#0369A1] text-white px-2 py-1 rounded-lg text-[13px]">
+                                <a
+                                    href="https://www.google.com/maps/search/?api=1&query=College+of+Staten+Island%2C+2800+Victory+Blvd%2C+Staten+Island%2C+NY+10314"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label="Room 1N-215, 2800 Victory Blvd, Staten Island, NY 10314: view on Google Maps (opens in new tab)"
+                                    className="flex items-center gap-1 hover:text-blue-100"
+                                >
                                     <MapPin size={23} className="shrink-0" aria-hidden="true" />
                                     <span className="font-medium">1N-215</span>
-                                </div>
+                                </a>
                                 <div className="h-3 w-px bg-white/30" />
                                 <a href="tel:7189822850" className="flex items-center gap-1 hover:text-blue-100">
                                     <Phone size={23} className="shrink-0" aria-hidden="true" />
                                     <span className="font-medium">718.982.2850</span>
                                 </a>
                                 <div className="h-3 w-px bg-white/30" />
-                                <a href="mailto:cs@csi.cuny.edu" className="flex items-center gap-1 hover:text-blue-100">
+                                <a href="mailto:laurie.guido@csi.cuny.edu" className="flex items-center gap-1 hover:text-blue-100">
                                     <Mail size={23} className="shrink-0" aria-hidden="true" />
-                                    <span className="font-medium">cs@csi.cuny.edu</span>
+                                    <span className="font-medium">laurie.guido@csi.cuny.edu</span>
                                 </a>
                             </div>
 
@@ -158,19 +164,26 @@ export default function NavbarEdu() {
                     </div>
 
                     {/* Mobile Contact Info */}
-                    <div className="xl:hidden mt-2 bg-[#0369A1] text-white px-2 py-1.5 rounded-lg text-[14px]">
-                        <div className="flex items-center justify-between gap-2">
-                            <div className="flex items-center gap-1.5">
+                    <div className="2xl:hidden mt-2 whitespace-nowrap bg-[#0369A1] text-white px-2 py-1.5 rounded-lg text-[14px]">
+                        {/* Wraps onto a second line on narrow phones instead of running off the screen */}
+                        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                            <a
+                                href="https://www.google.com/maps/search/?api=1&query=College+of+Staten+Island%2C+2800+Victory+Blvd%2C+Staten+Island%2C+NY+10314"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="Room 1N-215, 2800 Victory Blvd, Staten Island, NY 10314: view on Google Maps (opens in new tab)"
+                                className="flex items-center gap-1.5 hover:text-blue-100"
+                            >
                                 <MapPin size={20} className="shrink-0" aria-hidden="true" />
                                 <span className="font-medium">1N-215</span>
-                            </div>
+                            </a>
                             <a href="tel:7189822850" className="flex items-center gap-1 hover:text-blue-100">
                                 <Phone size={20} className="shrink-0" aria-hidden="true" />
                                 <span className="font-medium">718.982.2850</span>
                             </a>
-                            <a href="mailto:cs@csi.cuny.edu" className="flex items-center gap-1 hover:text-blue-100">
+                            <a href="mailto:laurie.guido@csi.cuny.edu" className="flex items-center gap-1 hover:text-blue-100">
                                 <Mail size={20} className="shrink-0" aria-hidden="true" />
-                                <span className="font-medium">cs@csi.cuny.edu</span>
+                                <span className="font-medium">laurie.guido@csi.cuny.edu</span>
                             </a>
                         </div>
                     </div>

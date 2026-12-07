@@ -80,11 +80,8 @@ export default function DepartmentNewsSection() {
       aria-labelledby="news-heading"
       className="mx-auto mb-6 max-w-[1600px] px-4 pt-6 md:mb-8 md:px-6 md:pt-8"
     >
-      <h2 id="news-heading" className="mb-4 text-center text-3xl font-bold text-[#5F6368] md:mb-6 md:text-4xl">
-        Department News &amp; <span className="text-[#0369A1]">Student Spotlights</span>
-      </h2>
 
-      <div className="group relative h-[440px] overflow-hidden rounded-2xl bg-slate-950 text-white shadow-lg sm:h-[480px] lg:h-[520px]">
+      <div className="group relative h-[70svh] min-h-[440px] max-h-[820px] overflow-hidden rounded-2xl bg-slate-950 text-white shadow-lg">
         {slides.map((item, index) => {
           const isCurrent = index === currentIndex;
           const isPrevious = index === previousIndex;
