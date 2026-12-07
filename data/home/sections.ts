@@ -56,8 +56,6 @@ export const careerOutcomes: CareerOutcomes = {
     "Our graduates are highly sought after by leading technology companies, securing positions at Fortune 500 firms, innovative startups, and cutting-edge research institutions.",
   companiesLabel: "Companies our graduates have joined",
   stats: [
-    { label: "Graduates Hired", value: "95%" },
-    { label: "Top Companies", value: "200+" },
     { label: "Average Starting Salary", value: "$85K+" },
   ],
 };

@@ -59,14 +59,19 @@ export default function Footer() {
                                 </span>
                             </div>
                         </Link>
-                        <p className="text-slate-400 text-xs md:text-sm leading-relaxed mb-4 md:mb-6 max-w-md">
-                            Advancing the frontiers of computing through excellence in education, research, and innovation.
-                        </p>
                         {/* Contact Info */}
                         <address className="space-y-1 md:space-y-2 not-italic">
                             <div className="flex items-center gap-2 md:gap-3 text-xs md:text-sm text-slate-300">
                                 <MapPin size={14} className="text-[#0369A1] shrink-0" aria-hidden="true" />
-                                <span className="min-h-6 flex items-center">2800 Victory Blvd, Staten Island, NY 10314, Room 1N-215</span>
+                                <a
+                                    href="https://www.google.com/maps/search/?api=1&query=College+of+Staten+Island%2C+2800+Victory+Blvd%2C+Staten+Island%2C+NY+10314"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="hover:text-[#0369A1] transition-colors min-h-6 flex items-center"
+                                    aria-label="2800 Victory Blvd, Staten Island, NY 10314, Room 1N-215: view on Google Maps (opens in new tab)"
+                                >
+                                    2800 Victory Blvd, Staten Island, NY 10314, Room 1N-215
+                                </a>
                             </div>
                             <div className="flex items-center gap-2 md:gap-3 text-xs md:text-sm text-slate-300">
                                 <Phone size={14} className="text-[#0369A1] shrink-0" aria-hidden="true" />

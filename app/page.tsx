@@ -16,11 +16,11 @@ export default function CSIDepartmentPage() {
         {/* 1. News & Student Spotlights */}
         <DepartmentNewsSection />
 
-        {/* 2. Featured Programs */}
-        <FeaturedPrograms />
-
         {/* 3. About - Campus slideshow, ABET, why choose us */}
         <AboutSection />
+
+        {/* 2. Featured Programs */}
+        <FeaturedPrograms />
 
         {/* 4. Career Outcomes - Graduate stats and employers */}
         <CareerOutcomesSection />

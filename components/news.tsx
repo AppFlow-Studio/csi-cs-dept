@@ -37,7 +37,7 @@ function SlideLink({ item, hidden, className, children }: {
   );
 }
 
-// Full-screen news and student spotlight slideshow at the top of the homepage
+// Boxed news and student spotlight slideshow at the top of the homepage
 export default function DepartmentNewsSection() {
   const total = slides.length;
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -78,142 +78,140 @@ export default function DepartmentNewsSection() {
     <section
       aria-roledescription="carousel"
       aria-labelledby="news-heading"
-      className="group relative h-[calc(100svh-var(--nav-h,64px))] min-h-[520px] w-full overflow-hidden bg-slate-950 text-white"
+      className="mx-auto mb-6 max-w-[1600px] px-4 pt-6 md:mb-8 md:px-6 md:pt-8"
     >
-      {slides.map((item, index) => {
-        const isCurrent = index === currentIndex;
-        const isPrevious = index === previousIndex;
-        const hidden = !isCurrent;
-        return (
-          <div
-            key={item.id}
-            aria-hidden={hidden}
-            className={cn(
-              'absolute inset-0 transition-[opacity,visibility] duration-1000 ease-in-out motion-reduce:transition-none',
-              // The previous story stays fully visible underneath while the current one fades in on top
-              isCurrent ? 'visible z-20 opacity-100' : isPrevious ? 'visible z-10 opacity-100' : 'invisible z-0 opacity-0'
-            )}
-          >
-            <SlideLink item={item} hidden={hidden} className="group/slide block h-full w-full text-white">
-              {mounted.has(index) && (
-                <div
-                  className={cn('absolute inset-0', isCurrent && 'animate-ken-burns motion-reduce:animate-none', playState)}
-                  style={animationStyle}
-                >
-                  <Image
-                    src={item.image}
-                    alt=""
-                    fill
-                    priority={index === 0}
-                    sizes="100vw"
-                    className="object-cover object-center"
-                  />
-                </div>
-              )}
+      <h2 id="news-heading" className="mb-4 text-center text-3xl font-bold text-[#5F6368] md:mb-6 md:text-4xl">
+        Department News &amp; <span className="text-[#0369A1]">Student Spotlights</span>
+      </h2>
 
-              {/* Darkens the bottom (and a little of the top) so the white text stays readable on any photo */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-linear-to-t from-slate-950/95 via-slate-950/55 via-35% to-slate-950/40"
-              />
-
-              <div className="absolute inset-x-0 bottom-0 flex flex-col gap-4 px-5 pb-32 sm:px-10 md:max-w-[min(920px,calc(100%-360px))] md:pb-14 lg:px-[72px]">
-                <div className="flex flex-wrap items-center gap-3.5">
-                  <span className="rounded-md bg-white px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-[#0369A1] sm:text-sm">
-                    {item.category}
-                  </span>
-                  <span className="inline-flex items-center gap-2 text-base font-semibold text-slate-100">
-                    <Calendar size={18} aria-hidden="true" />
-                    <time>{item.date}</time>
-                  </span>
-                </div>
-
-                <h3 className="line-clamp-3 font-serif text-3xl font-bold leading-[1.08] tracking-tight text-balance underline-offset-[6px] group-hover/slide:underline group-focus-visible/slide:underline group-focus-visible/slide:decoration-[3px] sm:text-4xl lg:text-5xl xl:text-[58px]">
-                  {item.title}
-                </h3>
-
-                {item.link && (
-                  <span className="inline-flex items-center gap-2.5 text-base font-semibold transition-[gap] group-hover/slide:gap-3.5">
-                    Read the story
-                    <ArrowRight size={18} aria-hidden="true" />
-                    {isExternal(item.link) && <span className="sr-only">(opens in new tab)</span>}
-                  </span>
-                )}
-              </div>
-            </SlideLink>
-          </div>
-        );
-      })}
-
-      {/* Section heading over the top of the photo */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-center gap-3.5 px-5 py-7 sm:px-10 lg:px-[72px]">
-        <span aria-hidden="true" className="h-[3px] w-7 rounded-full bg-white" />
-        <h2 id="news-heading" className="text-sm font-bold uppercase tracking-[0.14em]">
-          Department News &amp; Student Spotlights
-        </h2>
-      </div>
-
-      {/* Controls: always visible, since WCAG 2.2.2 requires a way to stop content that moves on its own */}
-      <div className="absolute inset-x-5 bottom-14 z-30 flex items-center justify-between gap-4 sm:inset-x-10 md:left-auto md:justify-end lg:right-[72px]">
-        {/* Announced to screen readers only while paused, so autoplay doesn't keep interrupting them */}
-        <p aria-live={isPaused ? 'polite' : 'off'} aria-atomic="true" className="text-[15px] font-semibold tabular-nums tracking-wide">
-          <span aria-hidden="true">
-            {String(currentIndex + 1).padStart(2, '0')}{' '}
-            <span className="text-slate-300">/ {String(total).padStart(2, '0')}</span>
-          </span>
-          <span className="sr-only">
-            Story {currentIndex + 1} of {total}: {current.title}
-          </span>
-        </p>
-
-        <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            onClick={() => goTo(currentIndex - 1)}
-            aria-label="Previous story"
-            className={controlClass}
-          >
-            <ChevronLeft size={20} aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            onClick={() => setIsPaused(!isPaused)}
-            aria-label={isPaused ? 'Play slideshow' : 'Pause slideshow'}
-            className={controlClass}
-          >
-            {isPaused ? <Play size={18} fill="currentColor" aria-hidden="true" /> : <Pause size={18} fill="currentColor" aria-hidden="true" />}
-          </button>
-          <button
-            type="button"
-            onClick={() => goTo(currentIndex + 1)}
-            aria-label="Next story"
-            className={controlClass}
-          >
-            <ChevronRight size={20} aria-hidden="true" />
-          </button>
-        </div>
-      </div>
-
-      {/* Progress: one segment per story. The running segment times the autoplay (see handleProgressEnd). */}
-      <div aria-hidden="true" className="absolute inset-x-5 bottom-6 z-30 flex gap-1 sm:inset-x-10 sm:gap-1.5 lg:inset-x-[72px]">
-        {slides.map((item, index) => (
-          <div key={item.id} className="h-1 flex-1 overflow-hidden rounded-full bg-white/30">
+      <div className="group relative h-[440px] overflow-hidden rounded-2xl bg-slate-950 text-white shadow-lg sm:h-[480px] lg:h-[520px]">
+        {slides.map((item, index) => {
+          const isCurrent = index === currentIndex;
+          const isPrevious = index === previousIndex;
+          const hidden = !isCurrent;
+          return (
             <div
-              onAnimationEnd={index === currentIndex ? handleProgressEnd : undefined}
-              style={index === currentIndex ? animationStyle : undefined}
+              key={item.id}
+              aria-hidden={hidden}
               className={cn(
-                'h-full rounded-full bg-white',
-                index < currentIndex && 'w-full',
-                index > currentIndex && 'w-0',
-                index === currentIndex && cn('w-0 animate-slide-progress motion-reduce:w-full motion-reduce:animate-none', playState)
+                'absolute inset-0 transition-[opacity,visibility] duration-1000 ease-in-out motion-reduce:transition-none',
+                // The previous story stays fully visible underneath while the current one fades in on top
+                isCurrent ? 'visible z-20 opacity-100' : isPrevious ? 'visible z-10 opacity-100' : 'invisible z-0 opacity-0'
               )}
-            />
+            >
+              <SlideLink item={item} hidden={hidden} className="group/slide block h-full w-full text-white">
+                {mounted.has(index) && (
+                  <div
+                    className={cn('absolute inset-0', isCurrent && 'animate-ken-burns motion-reduce:animate-none', playState)}
+                    style={animationStyle}
+                  >
+                    <Image
+                      src={item.image}
+                      alt=""
+                      fill
+                      priority={index === 0}
+                      sizes="(max-width: 1600px) 100vw, 1600px"
+                      className="object-cover object-center"
+                    />
+                  </div>
+                )}
+
+                {/* Darkens the bottom (and a little of the top) so the white text stays readable on any photo */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-linear-to-t from-slate-950/95 via-slate-950/55 via-35% to-slate-950/40"
+                />
+
+                <div className="absolute inset-x-0 bottom-0 flex flex-col gap-3 px-5 pb-28 sm:px-8 md:max-w-[min(820px,calc(100%-280px))] md:pb-12 lg:px-10">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span className="rounded-md bg-white px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-[#0369A1]">
+                      {item.category}
+                    </span>
+                    <span className="inline-flex items-center gap-2 text-sm font-semibold text-slate-100">
+                      <Calendar size={16} aria-hidden="true" />
+                      <time>{item.date}</time>
+                    </span>
+                  </div>
+
+                  <h3 className="line-clamp-3 font-serif text-2xl font-bold leading-[1.1] tracking-tight text-balance underline-offset-[5px] group-hover/slide:underline group-focus-visible/slide:underline group-focus-visible/slide:decoration-[3px] sm:text-3xl lg:text-4xl">
+                    {item.title}
+                  </h3>
+
+                  {item.link && (
+                    <span className="inline-flex items-center gap-2 text-sm font-semibold transition-[gap] group-hover/slide:gap-3 sm:text-base">
+                      Read the story
+                      <ArrowRight size={16} aria-hidden="true" />
+                      {isExternal(item.link) && <span className="sr-only">(opens in new tab)</span>}
+                    </span>
+                  )}
+                </div>
+              </SlideLink>
+            </div>
+          );
+        })}
+
+        {/* Controls: always visible, since WCAG 2.2.2 requires a way to stop content that moves on its own */}
+        <div className="absolute inset-x-5 bottom-11 z-30 flex items-center justify-between gap-4 sm:inset-x-8 md:left-auto md:justify-end lg:right-10">
+          {/* Announced to screen readers only while paused, so autoplay doesn't keep interrupting them */}
+          <p aria-live={isPaused ? 'polite' : 'off'} aria-atomic="true" className="text-[15px] font-semibold tabular-nums tracking-wide">
+            <span aria-hidden="true">
+              {String(currentIndex + 1).padStart(2, '0')}{' '}
+              <span className="text-slate-300">/ {String(total).padStart(2, '0')}</span>
+            </span>
+            <span className="sr-only">
+              Story {currentIndex + 1} of {total}: {current.title}
+            </span>
+          </p>
+
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => goTo(currentIndex - 1)}
+              aria-label="Previous story"
+              className={controlClass}
+            >
+              <ChevronLeft size={20} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsPaused(!isPaused)}
+              aria-label={isPaused ? 'Play slideshow' : 'Pause slideshow'}
+              className={controlClass}
+            >
+              {isPaused ? <Play size={18} fill="currentColor" aria-hidden="true" /> : <Pause size={18} fill="currentColor" aria-hidden="true" />}
+            </button>
+            <button
+              type="button"
+              onClick={() => goTo(currentIndex + 1)}
+              aria-label="Next story"
+              className={controlClass}
+            >
+              <ChevronRight size={20} aria-hidden="true" />
+            </button>
           </div>
-        ))}
+        </div>
+
+        {/* Progress: one segment per story. The running segment times the autoplay (see handleProgressEnd). */}
+        <div aria-hidden="true" className="absolute inset-x-5 bottom-5 z-30 flex gap-1 sm:inset-x-8 sm:gap-1.5 lg:inset-x-10">
+          {slides.map((item, index) => (
+            <div key={item.id} className="h-1 flex-1 overflow-hidden rounded-full bg-white/30">
+              <div
+                onAnimationEnd={index === currentIndex ? handleProgressEnd : undefined}
+                style={index === currentIndex ? animationStyle : undefined}
+                className={cn(
+                  'h-full rounded-full bg-white',
+                  index < currentIndex && 'w-full',
+                  index > currentIndex && 'w-0',
+                  index === currentIndex && cn('w-0 animate-slide-progress motion-reduce:w-full motion-reduce:animate-none', playState)
+                )}
+              />
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
 }
 
 const controlClass =
-  'flex size-12 cursor-pointer items-center justify-center rounded-full bg-white/90 text-slate-700 shadow-lg transition hover:-translate-y-px hover:bg-white focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-white';
+  'flex size-11 cursor-pointer items-center justify-center rounded-full bg-white/90 text-slate-700 shadow-lg transition hover:-translate-y-px hover:bg-white focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-white';
