@@ -11,10 +11,11 @@ export interface UndergraduateProgram {
   title: string;
   description: string;
   links: ProgramLink[];
+  image: string; // Decorative photo on the program card
   isAbetAccredited?: boolean;
 }
 
-// Linked from the BS CS resources and from its Career Milestones section
+// Linked from the BS CS program resources
 export const bsCsCareerMapHref =
   "https://www.cs.csi.cuny.edu/content/Sample_csc_4_yr_degree-career-map.pdf";
 
@@ -22,6 +23,7 @@ export const undergraduatePrograms: UndergraduateProgram[] = [
   {
     id: "aas-computer-technology",
     category: "Associate Degree",
+    image: "https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=2670&auto=format&fit=crop",
     title: "Associate in Applied Science (AAS) in Computer Technology",
     description:
       "The Computer Science department offers a Computer Technology program that focuses on general applications programming. Students can choose either the programming sequence or the information science sequence. Students seeking a Bachelor's degree in Computer Science should consult the requirements for the BS in Computer Science or the BS in Computer Science-Mathematics.",
@@ -51,6 +53,7 @@ export const undergraduatePrograms: UndergraduateProgram[] = [
   {
     id: "bs-computer-science",
     category: "Bachelor's Degree",
+    image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=2670&auto=format&fit=crop",
     title: "Bachelor of Science (BS) in Computer Science",
     description:
       "The Computer Science program offers a full four-year curriculum in computer science that prepares students for careers as computer professionals and/or for graduate study. The major provides a broad-based background in computer science and includes courses in computer software, systems, mathematics, and computer engineering. A student, under the guidance of a computer science adviser, may also select additional courses to pursue particular interests. Students interested in transferring into the program from the two-year Computer Technology program should consult the department chairperson.",
@@ -79,6 +82,7 @@ export const undergraduatePrograms: UndergraduateProgram[] = [
   {
     id: "bs-cs-math",
     category: "Joint Degree",
+    image: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?q=80&w=2670&auto=format&fit=crop",
     title: "Bachelor of Science (BS) in Computer Science-Mathematics",
     description:
       "The Departments of Computer Science and Mathematics offer a joint BS degree program in Computer Science and Mathematics that provides a balance between these two disciplines with an emphasis on their applied aspects and their relationship to each other. A grade of C or above in CSC 126 (Introduction to Computer Science, 4 credits) is required for admission to the program. Students may repeat the course if necessary.",
@@ -100,6 +104,7 @@ export const undergraduatePrograms: UndergraduateProgram[] = [
   {
     id: "bs-isi",
     category: "Interdisciplinary Degree",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2670&auto=format&fit=crop",
     title: "Bachelor of Science (BS) in Information Systems and Informatics",
     description:
       "The program in Information Systems and Informatics (ISI), offered as an interdisciplinary collaboration between the Departments of Marketing and Computer Science, provides students with core business and technical competencies to traverse the boundary between management and computer information technology. Students learn to design, develop, and implement state-of-the-art information systems to support managerial decision making, statistical modeling, and advanced analytics. The program prepares students for careers as business and systems analysts, designers and developers; data administrators; information systems consultants; and managers in information technology. The curriculum is based upon the guidelines provided by several professional associations including AACSB, ABET, and ACM.",

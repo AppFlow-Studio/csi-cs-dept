@@ -1,11 +1,14 @@
-import { undergraduatePrograms } from '@/data/programs';
-import SectionNav, { type NavSection } from '@/components/program-page/section-nav';
+import { Award, Database, GraduationCap, Layers, Laptop, Repeat2, ShieldCheck, Sigma } from 'lucide-react';
+import { abetAccreditation, undergraduatePrograms } from '@/data/programs';
+import ExternalLink from '@/components/resources/external-link';
+import ProgramPage from '@/components/program-page/program-page';
+import type { NavSection } from '@/components/program-page/section-nav';
+import ProgramCard from '@/components/program-page/program-card';
 import DoubleCounting from '@/components/program-page/double-counting';
-import TransferCard from '@/components/undergraduate/transfer-card';
-import ProgramSection from '@/components/undergraduate/program-section';
+import { textLinkClass } from '@/components/program-page/section';
 import Specializations from '@/components/undergraduate/specializations';
-import HonorsAndMilestones from '@/components/undergraduate/honors-and-milestones';
 import Minors from '@/components/undergraduate/minors';
+import Honors from '@/components/undergraduate/honors';
 import Abet from '@/components/undergraduate/abet';
 
 const program = (id: string) => {
@@ -14,48 +17,79 @@ const program = (id: string) => {
     return found;
 };
 
+const aas = program('aas-computer-technology');
+const bs = program('bs-computer-science');
+const csMath = program('bs-cs-math');
+const isi = program('bs-isi');
+
 // Page contents, in page order. Ids match the section anchors.
 const sections: NavSection[] = [
-    { id: 'aas-computer-technology', label: 'AAS in Computer Technology' },
+    { id: aas.id, label: 'AAS in Computer Technology', icon: <Laptop /> },
     {
-        id: 'bs-computer-science',
+        id: bs.id,
         label: 'BS in Computer Science',
-        children: [
-            { id: 'specializations', label: 'Specializations' },
-            { id: 'honors', label: 'Graduate with Honors' },
-            { id: 'career-milestones', label: 'Career Milestones' },
-        ],
+        icon: <GraduationCap />,
+        children: [{ id: 'specializations', label: 'Specializations' }],
     },
-    { id: 'bs-cs-math', label: 'BS in CS-Mathematics' },
-    { id: 'bs-isi', label: 'BS in Information Systems & Informatics' },
-    { id: 'minors', label: 'Minors' },
-    { id: 'double-counting-policy', label: 'BS/MS Double-Counting' },
-    { id: 'abet', label: 'ABET Accreditation' },
+    { id: csMath.id, label: 'BS in CS-Mathematics', icon: <Sigma /> },
+    { id: isi.id, label: 'BS in Information Systems & Informatics', icon: <Database /> },
+    { id: 'minors', label: 'Minors', icon: <Layers /> },
+    { id: 'double-counting-policy', label: 'BS/MS Double-Counting', icon: <Repeat2 /> },
+    { id: 'honors', label: 'Graduate with Honors', icon: <Award /> },
+    { id: 'abet', label: 'ABET Accreditation', icon: <ShieldCheck /> },
 ];
 
 export default function UndergraduatePage() {
     return (
-        // Top padding clears the one-row navbar; the root layout adds more when it wraps
-        <div className="bg-white pb-16 pt-28">
-            <div className="mx-auto max-w-7xl px-6">
-                <div className="grid gap-10 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-14">
-                    <SectionNav sections={sections} />
-
-                    <div>
-                        <TransferCard />
-                        <ProgramSection program={program('aas-computer-technology')} />
-                        <ProgramSection program={program('bs-computer-science')}>
-                            <Specializations />
-                            <HonorsAndMilestones />
-                        </ProgramSection>
-                        <ProgramSection program={program('bs-cs-math')} />
-                        <ProgramSection program={program('bs-isi')} />
-                        <Minors />
-                        <DoubleCounting />
-                        <Abet />
-                    </div>
-                </div>
-            </div>
-        </div>
+        <ProgramPage title="Undergraduate Programs" sections={sections}>
+            <ProgramCard
+                id={aas.id}
+                category={aas.category}
+                title={aas.title}
+                description={aas.description}
+                image={aas.image}
+                links={aas.links}
+            />
+            <ProgramCard
+                id={bs.id}
+                category={bs.category}
+                title={bs.title}
+                subtitle={
+                    <>
+                        Accredited by the Computing Accreditation Commission of{' '}
+                        <ExternalLink href={abetAccreditation.href} className={textLinkClass}>
+                            ABET
+                        </ExternalLink>
+                    </>
+                }
+                description={bs.description}
+                image={bs.image}
+                imageSide="right"
+                imageBadge={{ icon: ShieldCheck, label: 'ABET Accredited' }}
+                links={bs.links}
+            />
+            <Specializations />
+            <ProgramCard
+                id={csMath.id}
+                category={csMath.category}
+                title={csMath.title}
+                description={csMath.description}
+                image={csMath.image}
+                links={csMath.links}
+            />
+            <ProgramCard
+                id={isi.id}
+                category={isi.category}
+                title={isi.title}
+                description={isi.description}
+                image={isi.image}
+                imageSide="right"
+                links={isi.links}
+            />
+            <Minors />
+            <DoubleCounting />
+            <Honors />
+            <Abet />
+        </ProgramPage>
     );
 }

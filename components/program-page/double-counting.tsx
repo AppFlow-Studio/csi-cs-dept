@@ -1,24 +1,24 @@
+import { FileText, ListChecks, Zap } from 'lucide-react';
 import { doubleCountingPolicy } from '@/data/programs';
-import LinkRow from './link-row';
-import Section from './section';
+import FeatureCard from './feature-card';
+import Highlight from './highlight';
+import NumberedList, { ListHeading } from './numbered-list';
 
+// Shown on both the Undergraduate and Graduate pages
 export default function DoubleCounting() {
   return (
-    <Section
+    <FeatureCard
       id="double-counting-policy"
-      eyebrow="BS/MS Accelerated"
-      title={doubleCountingPolicy.title}
-      intro={doubleCountingPolicy.description}
+      pill={{ icon: Zap, label: 'BS/MS Accelerated Program' }}
+      title="Computer Science Graduate Course"
+      accent="Double-Counting Policy"
+      action={{ icon: FileText, label: 'Open PDF flyer', href: doubleCountingPolicy.flyerHref }}
     >
-      <LinkRow links={[{ label: 'Open PDF Flyer', href: doubleCountingPolicy.flyerHref }]} />
-      <div>
-        <h3 className="mb-3 text-center text-xl font-bold text-slate-900">Criteria</h3>
-        <ol className="max-w-3xl list-decimal space-y-2 pl-6 text-lg leading-relaxed text-slate-700 marker:font-bold marker:text-[#0369A1]">
-          {doubleCountingPolicy.criteria.map((criterion) => (
-            <li key={criterion}>{criterion}</li>
-          ))}
-        </ol>
-      </div>
-    </Section>
+      <p className="text-pretty text-[15px] leading-relaxed text-slate-700">
+        <Highlight text={doubleCountingPolicy.description} phrases={doubleCountingPolicy.highlights} />
+      </p>
+      <ListHeading icon={<ListChecks />}>Criteria</ListHeading>
+      <NumberedList items={doubleCountingPolicy.criteria.map((criterion) => ({ key: criterion, content: criterion }))} />
+    </FeatureCard>
   );
 }

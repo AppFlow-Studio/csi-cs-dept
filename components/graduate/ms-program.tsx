@@ -1,37 +1,30 @@
 import Link from 'next/link';
+import { BookOpen } from 'lucide-react';
 import { msProgram } from '@/data/programs';
-import LinkRow from '@/components/program-page/link-row';
-import Section, { subsectionStack } from '@/components/program-page/section';
-import AdmissionRequirements from './admission-requirements';
-import DegreeRequirements from './degree-requirements';
-import Specializations from './specializations';
+import ProgramCard from '@/components/program-page/program-card';
+import { textLinkClass } from '@/components/program-page/section';
 
-const paragraphClass = 'max-w-3xl text-pretty text-lg leading-relaxed text-slate-700';
-
+// MS program card. Only the overview paragraph is shown; course counts are in Degree Requirements.
 export default function MsProgram() {
-  const [overview, ...rest] = msProgram.description;
-
   return (
-    <Section id="ms-computer-science" eyebrow="Master's Degree" title="MS in Computer Science">
-      <p className={paragraphClass}>
-        {overview} (
-        <Link href="#phd-computer-science" className="font-semibold text-[#0369A1] underline underline-offset-2">
-          Ph.D.
-        </Link>
-        )
-      </p>
-      {rest.map((paragraph) => (
-        <p key={paragraph} className={paragraphClass}>
-          {paragraph}
+    <ProgramCard
+      id="ms-computer-science"
+      category="Master's Degree"
+      title="Master of Science (MS) in Computer Science"
+      description={
+        <p>
+          {msProgram.description[0].replace(/\.$/, "")} (
+          <Link href="#phd-computer-science" className={textLinkClass}>
+            Ph.D.
+          </Link>
+          ).
         </p>
-      ))}
-      <LinkRow links={msProgram.links} />
-
-      <div className={subsectionStack}>
-        <AdmissionRequirements />
-        <DegreeRequirements />
-        <Specializations />
-      </div>
-    </Section>
+      }
+      image={msProgram.image}
+      imageSide="right"
+      imageBadge={{ icon: BookOpen, label: '10 courses · 30 credits' }}
+      linksHeading="Program resources"
+      links={msProgram.links}
+    />
   );
 }

@@ -19,11 +19,8 @@ export {
 // Minor programs
 export { minorPrograms, type MinorProgram } from "./minors";
 
-// Transfer credit evaluation (top of the Undergraduate page)
-export { transferCredits } from "./transfer";
-
 // Honors, BS/MS double-counting, ABET
-export { honorsPolicy, doubleCountingPolicy, abetAccreditation } from "./policies";
+export { honorsPolicy, honorsHighlights, doubleCountingPolicy, abetAccreditation } from "./policies";
 
 // Graduate programs
 export {

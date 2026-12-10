@@ -6,6 +6,7 @@ import type { ProgramLink } from "./undergraduate";
 export interface GraduateSpecialization {
   id: string; // Also the card's anchor on /graduate, which site search links to
   title: string;
+  image: string; // Decorative photo in the card header
   courses: SpecializationCourse[];
 }
 
@@ -26,6 +27,7 @@ export const graduateCatalogHref = "https://csi-graduate.catalog.cuny.edu/";
 export const graduateAdvisorId = "xiaowen-zhang";
 
 export const msProgram = {
+  image: "/programs/ms-graduates.jpg", // Decorative photo on the program card
   description: [
     "The program is designed to provide advanced education in this rapidly evolving and challenging discipline. It serves those students who wish to increase their professional competence for business, industry, and research and development laboratories, as well as those students who wish to enter careers in research and teaching. Students may continue in doctoral programs in computer science including the City University program in which CSI participates.",
     "All students are required to take 10 graduate courses (30 credits). These include three foundation courses, and seven additional Computer Science graduate courses. The three foundation courses cover theoretical computer science, advanced operating systems, computer architecture/parallel programming. Courses to meet the remaining requirements are chosen in consultation with a graduate program adviser to create a program that meets the needs of the individual student.",
@@ -56,11 +58,12 @@ export const msProgram = {
     },
   ] satisfies AdmissionRequirement[],
   admissionNotes: [
-    "Students who satisfy the requirements listed above will be admitted as matriculated graduate students.",
+    "Students who satisfy the requirements listed below will be admitted as matriculated graduate students.",
     "Students transferring from other related majors will be permitted to remedy undergraduate course deficiencies as follows: students missing any of the listed subject(s) must take the corresponding undergraduate courses or take a challenge exam. No more than nine graduate credits may be completed before deficiencies have been remedied. Undergraduate courses taken to remove deficiencies must be in addition to the regular coursework for the MS degree.",
   ],
   degreeRequirements: {
     summary: "A program of 10 courses (30 credits) with at least a 3.0 (B) average.",
+    image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?q=80&w=2670&auto=format&fit=crop", // Core courses card header
     coreCourses: [
       { code: "CSC 716", title: "Advanced Operating Systems" },
       { code: "CSC 727", title: "Algorithms and Information Structures" },
@@ -78,7 +81,9 @@ export const msProgram = {
     // The original page lists CSC 702 twice; it's listed once here
     excludedCourses: ["CSC 602", "CSC 702", "CSC 704"],
     thesisNote:
-      "Exceptional students may be permitted to satisfy six credits of the total credit requirement with a master's thesis. For specialization one must take two courses from one area and complete a master's thesis or project.",
+      "Exceptional students may be permitted to satisfy six credits of the total credit requirement with a master's thesis.",
+    // Shown with the specializations
+    specializationRule: "For specialization one must take two courses from one area and complete a master's thesis or project.",
   },
 };
 
@@ -89,6 +94,7 @@ export const graduateSpecializations: GraduateSpecialization[] = [
   {
     id: "ai-data",
     title: "Artificial Intelligence and Data Analytics",
+    image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?q=80&w=2670&auto=format&fit=crop",
     courses: [
       { code: "CSC 706", title: "Computer Graphics" },
       { code: "CSC 725", title: "Computer Vision" },
@@ -105,6 +111,7 @@ export const graduateSpecializations: GraduateSpecialization[] = [
   {
     id: "cloud-se",
     title: "Cloud Computing and Software Engineering",
+    image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2670&auto=format&fit=crop",
     courses: [
       { code: "CSC 710", title: "Software Engineering" },
       { code: "CSC 714", title: "Software Systems Analysis and Design" },
@@ -116,6 +123,7 @@ export const graduateSpecializations: GraduateSpecialization[] = [
   {
     id: "cyber",
     title: "Cybersecurity and Networks",
+    image: "https://images.unsplash.com/photo-1614064641938-3bbee52942c7?q=80&w=2670&auto=format&fit=crop",
     courses: [
       { code: "CSC 747", title: "Digital Signal Processing" },
       { code: "CSC 756", title: "Network Security" },
@@ -128,6 +136,7 @@ export const graduateSpecializations: GraduateSpecialization[] = [
 // The original page's Graduate Center links are from its old site (and the applyyourself.com
 // application no longer exists), so these point to the Graduate Center's current pages
 export const phdProgram = {
+  image: "/programs/csi-campus-aerial.jpg", // Decorative photo on the program card
   description:
     "The College participates in the CUNY Graduate School and University Center's Ph.D. program in Computer Science. Students wishing to specialize in the areas of artificial intelligence and data mining, multimedia and image processing, software engineering, management information systems, networks, telecommunication, or related areas may do much of their coursework and research at the College of Staten Island. Students are admitted to the program by the Graduate School and University Center 365 Fifth Avenue, New York, NY 10016, 212.817.7470; email: admissions@gc.cuny.edu; www.gc.cuny.edu, and are advised to contact the CSI Computer Science department.",
   links: [

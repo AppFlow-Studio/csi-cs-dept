@@ -1,35 +1,57 @@
+import { ArrowLeftRight, ClipboardCheck, ListChecks, Send } from 'lucide-react';
 import { msProgram } from '@/data/programs';
-import { Subsection } from '@/components/program-page/section';
+import FeatureCard from '@/components/program-page/feature-card';
+import NumberedList, { ListHeading } from '@/components/program-page/numbered-list';
 
+const [matriculatedNote, transferNote] = msProgram.admissionNotes;
+const applyLink = msProgram.links.find((link) => /apply/i.test(link.label));
+
+// Same card as the double-counting policy: centered header, then a numbered checklist
 export default function AdmissionRequirements() {
   return (
-    <Subsection id="admission-requirements" title="Admission Requirements">
-      {/* One box with divider lines between rows, like the original site's tables */}
-      <ol className="divide-y divide-slate-200 overflow-hidden rounded-xl border border-slate-200 bg-white">
-        {msProgram.admissionRequirements.map((requirement, index) => (
-          <li key={requirement.text} className="flex gap-4 px-4 py-3">
-            {/* The <ol> already gives screen readers the number, so this visible one is hidden from them */}
-            <span aria-hidden="true" className="w-5 shrink-0 text-right font-bold tabular-nums text-[#0369A1]">
-              {index + 1}
-            </span>
-            <div className="min-w-0 flex-1 text-base leading-relaxed text-slate-700">
+    <FeatureCard
+      id="admission-requirements"
+      pill={{ icon: ClipboardCheck, label: 'MS in Computer Science' }}
+      title="Admission"
+      accent="Requirements"
+      action={{ icon: Send, label: 'Apply to MS online', href: applyLink?.href ?? msProgram.links[0].href }}
+    >
+      <p className="text-pretty text-center text-[15px] leading-relaxed text-slate-700">{matriculatedNote}</p>
+      <ListHeading icon={<ListChecks />} centered>
+        Requirements
+      </ListHeading>
+
+      {/* Items stay left-aligned; the list is a centered block the width of the note below */}
+      <NumberedList
+        className="mx-auto w-full max-w-[560px]"
+        items={msProgram.admissionRequirements.map((requirement) => ({
+          key: requirement.text,
+          content: (
+            <>
               {requirement.text}
               {requirement.details && (
-                <ul className="mt-2 list-disc space-y-1 pl-5 text-[15px] marker:text-slate-400">
+                <ul className="mb-0.5 mt-2 flex flex-col gap-1.5 text-center">
                   {requirement.details.map((detail) => (
-                    <li key={detail}>{detail}</li>
+                    <li
+                      key={detail}
+                      className="rounded-lg border border-blue-100 bg-sky-50 px-3 py-1.5 text-[13px] font-medium text-sky-950"
+                    >
+                      {detail}
+                    </li>
                   ))}
                 </ul>
               )}
-            </div>
-          </li>
-        ))}
-      </ol>
-      {msProgram.admissionNotes.map((note) => (
-        <p key={note} className="max-w-3xl text-pretty text-base leading-relaxed text-slate-700">
-          {note}
+            </>
+          ),
+        }))}
+      />
+
+      <div className="mx-auto flex w-full max-w-[560px] flex-col items-center gap-1.5 rounded-xl border border-orange-200 bg-orange-50 px-4 py-3 text-center text-[13.5px] leading-normal text-slate-700">
+        <ArrowLeftRight aria-hidden="true" size={18} className="text-orange-700" />
+        <p>
+          <strong className="font-semibold text-slate-900">Transferring from a related major?</strong> {transferNote}
         </p>
-      ))}
-    </Subsection>
+      </div>
+    </FeatureCard>
   );
 }

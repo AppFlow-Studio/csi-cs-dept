@@ -1,28 +1,46 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, ChartColumn, Code2, Languages, ShieldCheck, type LucideIcon } from 'lucide-react';
 import { minorPrograms } from '@/data/programs';
 import ExternalLink from '@/components/resources/external-link';
-import Section from '@/components/program-page/section';
+import { SectionHeading, scrollMargin } from '@/components/program-page/section';
 
+const icons: Record<string, LucideIcon> = {
+  'cs-minor': Code2,
+  'cyber-sec': ShieldCheck,
+  'data-science': ChartColumn,
+  'comp-ling': Languages,
+};
+
+// Each minor is one link button to its requirements in the CUNY catalog
 export default function Minors() {
   return (
-    <Section id="minors" title="Minors">
-      <ul className="grid gap-4 sm:grid-cols-2">
-        {minorPrograms.map((minor) => (
-          <li key={minor.id} className="flex">
-            <ExternalLink
-              href={minor.href}
-              className="flex w-full flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-5 text-slate-900 transition-all duration-300 hover:border-[#0369A1] hover:shadow-lg"
-            >
-              <h3 className="text-lg font-bold">{minor.title}</h3>
-              {minor.note && <p className="text-base leading-snug text-slate-700">{minor.note}</p>}
-              <span className="mt-auto flex items-center gap-1.5 pt-1 text-[15px] font-bold text-[#0369A1]">
-                View requirements
-                <ArrowUpRight aria-hidden="true" size={16} />
-              </span>
-            </ExternalLink>
-          </li>
-        ))}
+    <section id="minors" aria-labelledby="minors-heading" className={`${scrollMargin} flex flex-col gap-4`}>
+      <SectionHeading id="minors" eyebrow="Add to any major" title="Minors" />
+      <ul className="grid gap-3 md:grid-cols-2">
+        {minorPrograms.map((minor) => {
+          const Icon = icons[minor.id] ?? Code2;
+          return (
+            <li key={minor.id} className="flex">
+              <ExternalLink
+                href={minor.href}
+                className="group flex w-full items-center gap-3.5 rounded-2xl border border-slate-200 bg-white px-4.5 py-4 text-slate-900 transition hover:border-[#0369A1] hover:shadow-md"
+              >
+                <span aria-hidden="true" className="flex size-11 flex-none items-center justify-center rounded-xl bg-[#0369A1] text-white">
+                  <Icon size={20} />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-base font-bold">{minor.title}</span>
+                  <span className="mt-0.5 block text-[13px] leading-snug text-slate-600">{minor.note}</span>
+                </span>
+                <ArrowUpRight
+                  aria-hidden="true"
+                  size={18}
+                  className="flex-none text-slate-400 transition-colors group-hover:text-[#0369A1]"
+                />
+              </ExternalLink>
+            </li>
+          );
+        })}
       </ul>
-    </Section>
+    </section>
   );
 }

@@ -1,39 +1,60 @@
 import Link from 'next/link';
+import { ChartColumn, Cpu, FileText, Gamepad2, ShieldCheck, type LucideIcon } from 'lucide-react';
 import { specializationsFlyerUrl, undergradSpecializations } from '@/data/programs';
 import ExternalLink from '@/components/resources/external-link';
-import CourseTile from '@/components/program-page/course-tile';
-import { Subsection } from '@/components/program-page/section';
+import { CourseGroup, CourseRowOf } from '@/components/program-page/courses';
+import { IconTile, resourceButtonClass } from '@/components/program-page/resource-links';
+import { SectionHeading, introClass, scrollMargin, textLinkClass } from '@/components/program-page/section';
+import TrackCard from '@/components/program-page/track-card';
 
+const icons: Record<string, LucideIcon> = {
+  'game-dev': Gamepad2,
+  security: ShieldCheck,
+  hpc: Cpu,
+  'data-science': ChartColumn,
+};
+
+// BS in CS tracks: 2x2 cards, each showing the two required courses in order, then the choice
 export default function Specializations() {
   return (
-    <Subsection id="specializations" title="Specializations">
-      <p className="max-w-3xl text-pretty text-lg leading-relaxed text-slate-700">
-        You may choose to earn a specialization in one of the following areas (
-        <ExternalLink href={specializationsFlyerUrl} className="font-semibold text-[#0369A1] underline underline-offset-2">
-          PDF flyer
+    <section id="specializations" aria-labelledby="specializations-heading" className={`${scrollMargin} flex flex-col gap-4`}>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div className="min-w-0 flex-[1_1_420px]">
+          <SectionHeading id="specializations" eyebrow="BS in Computer Science · Tracks" title="Specializations">
+            <p className={introClass}>
+              You may choose to earn a specialization in one of the following areas. If one interests you, speak to
+              your{' '}
+              <Link href="/resources#advising" className={textLinkClass}>
+                advisor
+              </Link>{' '}
+              so you can plan to take its courses.
+            </p>
+          </SectionHeading>
+        </div>
+        <ExternalLink href={specializationsFlyerUrl} className={`${resourceButtonClass} flex-none`}>
+          <IconTile icon={FileText} />
+          Specializations flyer (PDF)
         </ExternalLink>
-        ). If one interests you, speak to your{' '}
-        <Link href="/resources#advising" className="font-semibold text-[#0369A1] underline underline-offset-2">
-          advisor
-        </Link>{' '}
-        so you can plan to take its courses.
-      </p>
+      </div>
 
-      <div className="flex flex-col gap-8">
-        {undergradSpecializations.map((spec) => (
-          <div key={spec.id}>
-            <h4 className="text-center text-lg font-bold text-slate-900">{spec.title}</h4>
-            {spec.subtitle && <p className="text-center text-sm text-slate-600">{spec.subtitle}</p>}
-            {/* Required courses in the order they're taken, then the "one of" choice last */}
-            <ol className="mt-3 flex max-w-3xl flex-col gap-2">
-              {spec.required.map((course) => (
-                <CourseTile key={course.code} course={course} />
-              ))}
-              <CourseTile course={spec.oneOf[0]} alternatives={spec.oneOf.slice(1)} />
-            </ol>
-          </div>
+      <div className="grid gap-4 md:grid-cols-2">
+        {undergradSpecializations.map((spec, index) => (
+          <TrackCard
+            key={spec.id}
+            eyebrow={`Track ${String(index + 1).padStart(2, '0')}`}
+            title={spec.title}
+            icon={icons[spec.id] ?? Cpu}
+            image={spec.image}
+          >
+            <div className="flex flex-col gap-4 p-4">
+              <CourseRowOf courses={spec.required} joiner="then" />
+              <CourseGroup label="Then one of">
+                <CourseRowOf courses={spec.oneOf} joiner="or" />
+              </CourseGroup>
+            </div>
+          </TrackCard>
         ))}
       </div>
-    </Subsection>
+    </section>
   );
 }

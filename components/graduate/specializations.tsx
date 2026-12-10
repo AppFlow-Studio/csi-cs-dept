@@ -1,35 +1,52 @@
 import Link from 'next/link';
-import { graduateSpecializations, graduateSpecializationsIntro } from '@/data/programs';
-import CourseTile from '@/components/program-page/course-tile';
-import { scrollMargin, Subsection } from '@/components/program-page/section';
+import { BrainCircuit, CircleCheck, Cloud, ShieldCheck, type LucideIcon } from 'lucide-react';
+import { graduateSpecializations, graduateSpecializationsIntro, msProgram } from '@/data/programs';
+import { CourseListItem } from '@/components/program-page/courses';
+import { SectionHeading, introClass, scrollMargin, textLinkClass } from '@/components/program-page/section';
+import TrackCard from '@/components/program-page/track-card';
 
-const paragraphClass = 'max-w-3xl text-pretty text-lg leading-relaxed text-slate-700';
+const icons: Record<string, LucideIcon> = {
+  'ai-data': BrainCircuit,
+  'cloud-se': Cloud,
+  cyber: ShieldCheck,
+};
 
 export default function Specializations() {
   return (
-    <Subsection id="specializations" title="Specializations">
-      <p className={paragraphClass}>
-        Please speak to your{' '}
-        <Link href="#advisement" className="font-semibold text-[#0369A1] underline underline-offset-2">
-          advisor
-        </Link>{' '}
-        if one of these specializations interests you so you can plan to take the corresponding courses!
-      </p>
-      <p className={paragraphClass}>{graduateSpecializationsIntro}</p>
+    <section id="specializations" aria-labelledby="specializations-heading" className={`${scrollMargin} flex flex-col gap-4`}>
+      <SectionHeading id="specializations" eyebrow="MS in Computer Science · Tracks" title="Specializations" centered>
+        <p className={`${introClass} mb-2.5 max-w-[720px]`}>
+          {graduateSpecializationsIntro} If one interests you, speak to your{' '}
+          <Link href="#advisement" className={textLinkClass}>
+            advisor
+          </Link>{' '}
+          so you can plan your courses.
+        </p>
+        <p className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-sky-50 px-3 py-1.5 text-[13px] font-semibold text-sky-950">
+          <CircleCheck aria-hidden="true" size={14} className="flex-none" />
+          {msProgram.degreeRequirements.specializationRule}
+        </p>
+      </SectionHeading>
 
-      <div className="flex flex-col gap-8">
-        {graduateSpecializations.map((spec) => (
+      <div className="grid items-start gap-4 md:grid-cols-2 xl:grid-cols-3">
+        {graduateSpecializations.map((spec, index) => (
           // Area ids are the anchors site search links to
-          <div key={spec.id} id={spec.id} className={scrollMargin}>
-            <h4 className="mb-3 text-center text-lg font-bold text-slate-900">{spec.title}</h4>
-            <ul className="flex max-w-3xl flex-col gap-2">
+          <TrackCard
+            key={spec.id}
+            id={spec.id}
+            eyebrow={`Area ${String(index + 1).padStart(2, '0')} · ${spec.courses.length} courses`}
+            title={spec.title}
+            icon={icons[spec.id] ?? BrainCircuit}
+            image={spec.image}
+          >
+            <ul className="flex flex-col gap-0.5 px-2 pb-3 pt-2.5">
               {spec.courses.map((course) => (
-                <CourseTile key={course.code} course={course} />
+                <CourseListItem key={course.code} course={course} />
               ))}
             </ul>
-          </div>
+          </TrackCard>
         ))}
       </div>
-    </Subsection>
+    </section>
   );
 }
