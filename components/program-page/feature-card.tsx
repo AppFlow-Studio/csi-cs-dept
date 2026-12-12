@@ -11,6 +11,7 @@ export default function FeatureCard({
   pill,
   title,
   accent,
+  titleIcon: TitleIcon,
   action,
   children,
 }: {
@@ -18,6 +19,7 @@ export default function FeatureCard({
   pill: { icon: LucideIcon; label: string };
   title: string; // First part of the heading, in black
   accent: string; // Last part, in blue
+  titleIcon?: LucideIcon; // Optional blue icon tile before the heading
   action: { icon: LucideIcon; label: string; href: string };
   children: ReactNode;
 }) {
@@ -36,8 +38,24 @@ export default function FeatureCard({
             <PillIcon aria-hidden="true" size={14} />
             {pill.label}
           </span>
-          <h2 id={`${id}-heading`} className="mt-2.5 text-balance text-[26px] font-bold leading-tight text-slate-900">
-            {title} <span className="text-[#0369A1]">{accent}</span>
+          <h2
+            id={`${id}-heading`}
+            className={cn(
+              'mt-2.5 text-balance text-[26px] font-bold leading-tight text-slate-900',
+              TitleIcon && 'flex items-center justify-center gap-2.5'
+            )}
+          >
+            {TitleIcon && (
+              <span
+                aria-hidden="true"
+                className="flex size-[34px] flex-none items-center justify-center rounded-[9px] bg-[#0369A1] text-white"
+              >
+                <TitleIcon size={18} />
+              </span>
+            )}
+            <span>
+              {title} <span className="text-[#0369A1]">{accent}</span>
+            </span>
           </h2>
         </div>
         <ExternalLink

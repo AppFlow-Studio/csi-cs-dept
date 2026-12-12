@@ -19,7 +19,6 @@ export default function ProgramPage({
     <div className="bg-white pb-18 pt-28">
       <div className="mx-auto max-w-[1240px] px-6">
         <header className="mb-7">
-          <p className="mb-1.5 text-xs font-bold uppercase tracking-[0.12em] text-[#0369A1]">Academics</p>
           <h1 className="text-4xl font-extrabold tracking-tight text-slate-900">{title}</h1>
         </header>
 

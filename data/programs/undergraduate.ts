@@ -12,6 +12,7 @@ export interface UndergraduateProgram {
   description: string;
   links: ProgramLink[];
   image: string; // Decorative photo on the program card
+  imagePosition?: string; // CSS object-position for the photo crop (default: centered)
   isAbetAccredited?: boolean;
 }
 
@@ -23,7 +24,8 @@ export const undergraduatePrograms: UndergraduateProgram[] = [
   {
     id: "aas-computer-technology",
     category: "Associate Degree",
-    image: "https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=2670&auto=format&fit=crop",
+    image: "/home-hero/csi-home-1.jpg",
+    imagePosition: "20% 50%", // Keeps the left-hand groups of graduates in frame
     title: "Associate in Applied Science (AAS) in Computer Technology",
     description:
       "The Computer Science department offers a Computer Technology program that focuses on general applications programming. Students can choose either the programming sequence or the information science sequence. Students seeking a Bachelor's degree in Computer Science should consult the requirements for the BS in Computer Science or the BS in Computer Science-Mathematics.",
@@ -53,7 +55,8 @@ export const undergraduatePrograms: UndergraduateProgram[] = [
   {
     id: "bs-computer-science",
     category: "Bachelor's Degree",
-    image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=2670&auto=format&fit=crop",
+    image: "/faculty-staff.png",
+    imagePosition: "37% 20%", // Keeps both people in frame in the narrow card column
     title: "Bachelor of Science (BS) in Computer Science",
     description:
       "The Computer Science program offers a full four-year curriculum in computer science that prepares students for careers as computer professionals and/or for graduate study. The major provides a broad-based background in computer science and includes courses in computer software, systems, mathematics, and computer engineering. A student, under the guidance of a computer science adviser, may also select additional courses to pursue particular interests. Students interested in transferring into the program from the two-year Computer Technology program should consult the department chairperson.",

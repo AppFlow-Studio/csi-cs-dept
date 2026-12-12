@@ -106,8 +106,8 @@ export default function NavbarEdu() {
 
                         {/* Right: Contact Info + Search */}
                         <div className="flex items-center gap-2">
-                            {/* Compact Contact Info - wide screens only; the full-width bar below is used under 1536px */}
-                            <div className="hidden 2xl:flex items-center gap-2 whitespace-nowrap bg-[#0369A1] text-white px-2 py-1 rounded-lg text-[13px]">
+                            {/* Compact Contact Info - 1440px and up (typical MacBook width); the full-width bar below is used under that */}
+                            <div className="hidden min-[1440px]:flex items-center gap-2 whitespace-nowrap bg-[#0369A1] text-white px-2 py-1 rounded-lg text-[13px]">
                                 <a
                                     href="https://www.google.com/maps/search/?api=1&query=College+of+Staten+Island%2C+2800+Victory+Blvd%2C+Staten+Island%2C+NY+10314"
                                     target="_blank"
@@ -164,7 +164,7 @@ export default function NavbarEdu() {
                     </div>
 
                     {/* Mobile Contact Info */}
-                    <div className="2xl:hidden mt-2 whitespace-nowrap bg-[#0369A1] text-white px-2 py-1.5 rounded-lg text-[14px]">
+                    <div className="min-[1440px]:hidden mt-2 whitespace-nowrap bg-[#0369A1] text-white px-2 py-1.5 rounded-lg text-[14px]">
                         {/* Wraps onto a second line on narrow phones instead of running off the screen */}
                         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                             <a

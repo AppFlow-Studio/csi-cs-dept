@@ -1,7 +1,7 @@
-import { ArrowLeftRight, ClipboardCheck, ListChecks, Send } from 'lucide-react';
+import { ArrowLeftRight, CircleCheck, ClipboardCheck, Send } from 'lucide-react';
 import { msProgram } from '@/data/programs';
 import FeatureCard from '@/components/program-page/feature-card';
-import NumberedList, { ListHeading } from '@/components/program-page/numbered-list';
+import NumberedList from '@/components/program-page/numbered-list';
 
 const [matriculatedNote, transferNote] = msProgram.admissionNotes;
 const applyLink = msProgram.links.find((link) => /apply/i.test(link.label));
@@ -14,14 +14,11 @@ export default function AdmissionRequirements() {
       pill={{ icon: ClipboardCheck, label: 'MS in Computer Science' }}
       title="Admission"
       accent="Requirements"
+      titleIcon={CircleCheck}
       action={{ icon: Send, label: 'Apply to MS online', href: applyLink?.href ?? msProgram.links[0].href }}
     >
       <p className="text-pretty text-center text-[15px] leading-relaxed text-slate-700">{matriculatedNote}</p>
-      <ListHeading icon={<ListChecks />} centered>
-        Requirements
-      </ListHeading>
-
-      {/* Items stay left-aligned; the list is a centered block the width of the note below */}
+      {/* Items are left-aligned; the list is a centered block the width of the note below */}
       <NumberedList
         className="mx-auto w-full max-w-[560px]"
         items={msProgram.admissionRequirements.map((requirement) => ({
@@ -30,7 +27,7 @@ export default function AdmissionRequirements() {
             <>
               {requirement.text}
               {requirement.details && (
-                <ul className="mb-0.5 mt-2 flex flex-col gap-1.5 text-center">
+                <ul className="mb-0.5 mt-2 flex flex-col gap-1.5">
                   {requirement.details.map((detail) => (
                     <li
                       key={detail}

@@ -48,6 +48,7 @@ export default function UndergraduatePage() {
                 title={aas.title}
                 description={aas.description}
                 image={aas.image}
+                imagePosition={aas.imagePosition}
                 links={aas.links}
             />
             <ProgramCard
@@ -64,6 +65,7 @@ export default function UndergraduatePage() {
                 }
                 description={bs.description}
                 image={bs.image}
+                imagePosition={bs.imagePosition}
                 imageSide="right"
                 imageBadge={{ icon: ShieldCheck, label: 'ABET Accredited' }}
                 links={bs.links}

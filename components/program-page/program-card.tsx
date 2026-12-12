@@ -15,6 +15,7 @@ export default function ProgramCard({
   subtitle,
   description,
   image,
+  imagePosition,
   imageSide = 'left',
   imageBadge,
   linksHeading = 'Program resources & checklists',
@@ -27,6 +28,7 @@ export default function ProgramCard({
   subtitle?: ReactNode;
   description: ReactNode;
   image: string;
+  imagePosition?: string; // CSS object-position, e.g. '37% 20%'
   imageSide?: 'left' | 'right';
   imageBadge?: { icon: LucideIcon; label: string };
   linksHeading?: string;
@@ -48,7 +50,14 @@ export default function ProgramCard({
     >
       {/* Photo is decorative (empty alt); full-width strip on small screens, a 220px column from md up */}
       <div className="relative h-44 w-full flex-none overflow-hidden rounded-2xl bg-sky-100 md:h-auto md:min-h-[220px] md:w-[220px]">
-        <Image src={image} alt="" fill sizes="(min-width: 768px) 220px, 100vw" className="object-cover" />
+        <Image
+          src={image}
+          alt=""
+          fill
+          sizes="(min-width: 768px) 220px, 100vw"
+          className="object-cover"
+          style={imagePosition ? { objectPosition: imagePosition } : undefined}
+        />
         {imageBadge && BadgeIcon && (
           <span className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-lg bg-white/95 px-2.5 py-1.5 text-xs font-bold text-blue-800">
             <BadgeIcon aria-hidden="true" size={14} />
