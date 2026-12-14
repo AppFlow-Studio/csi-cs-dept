@@ -6,6 +6,7 @@ import type { NavSection } from '@/components/program-page/section-nav';
 import ProgramCard from '@/components/program-page/program-card';
 import DoubleCounting from '@/components/program-page/double-counting';
 import { textLinkClass } from '@/components/program-page/section';
+import AdvisementCard from '@/components/undergraduate/advisement-card';
 import Specializations from '@/components/undergraduate/specializations';
 import Minors from '@/components/undergraduate/minors';
 import Honors from '@/components/undergraduate/honors';
@@ -41,7 +42,7 @@ const sections: NavSection[] = [
 
 export default function UndergraduatePage() {
     return (
-        <ProgramPage title="Undergraduate Programs" sections={sections}>
+        <ProgramPage title="Undergraduate Programs" sections={sections} aside={<AdvisementCard />}>
             <ProgramCard
                 id={aas.id}
                 category={aas.category}
