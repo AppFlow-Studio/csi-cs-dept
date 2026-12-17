@@ -35,7 +35,7 @@ export default function CareerOutcomesSection() {
           <p className="mb-4 text-center text-sm font-medium text-slate-800 md:text-base">
             {careerOutcomes.companiesLabel}
           </p>
-          <CompaniesMarquee />
+          <CompaniesMarquee companies={careerOutcomes.companies} />
         </div>
       </motion.div>
     </section>

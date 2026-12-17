@@ -32,10 +32,16 @@ export interface AboutContent {
   secondaryCta: HomeLink;
 }
 
+export interface Company {
+  name: string; // Read by screen readers and shown on hover
+  logo: string; // Path under public/, e.g. "/logos/companies/ibm.svg"
+}
+
 export interface CareerOutcomes {
   title: string;
   description: string;
   companiesLabel: string;
+  companies: Company[]; // Scrolling logos; the first half is the top row, the rest the bottom row
   stats: {
     label: string;
     value: string;

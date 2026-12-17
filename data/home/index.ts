@@ -7,4 +7,5 @@ export type {
   HomeLink,
   AboutContent,
   CareerOutcomes,
+  Company,
 } from "./types";

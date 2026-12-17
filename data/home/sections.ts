@@ -55,6 +55,32 @@ export const careerOutcomes: CareerOutcomes = {
   description:
     "Our graduates are highly sought after by leading technology companies, securing positions at Fortune 500 firms, innovative startups, and cutting-edge research institutions.",
   companiesLabel: "Companies our graduates have joined",
+  // To add a company: put its logo in public/logos/companies/ (SVG preferred, or a PNG with a
+  // transparent background) and add a line here. Any logo shape works; each one is scaled to fit
+  // the same box. To remove one, delete its line (and its file).
+  companies: [
+    { name: "Google", logo: "/logos/companies/google.svg" },
+    { name: "Meta", logo: "/logos/companies/meta.svg" },
+    { name: "Amazon Web Services", logo: "/logos/companies/aws.svg" },
+    { name: "IBM", logo: "/logos/companies/ibm.svg" },
+    { name: "JPMorgan Chase", logo: "/logos/companies/jpmorgan-chase.svg" },
+    { name: "Citi", logo: "/logos/companies/citi.svg" },
+    { name: "Capital One", logo: "/logos/companies/capital-one.svg" },
+    { name: "American Express", logo: "/logos/companies/american-express.svg" },
+    { name: "Barclays", logo: "/logos/companies/barclays.svg" },
+    { name: "MetLife", logo: "/logos/companies/metlife.svg" },
+    { name: "Healthfirst", logo: "/logos/companies/healthfirst.svg" },
+    { name: "MongoDB", logo: "/logos/companies/mongodb.svg" },
+    { name: "The Walt Disney Company", logo: "/logos/companies/disney.svg" },
+    { name: "Epic Games", logo: "/logos/companies/epic-games.svg" },
+    { name: "Expedia Group", logo: "/logos/companies/expedia-group.svg" },
+    { name: "Verizon", logo: "/logos/companies/verizon.svg" },
+    { name: "Accenture", logo: "/logos/companies/accenture.svg" },
+    { name: "Cognizant", logo: "/logos/companies/cognizant.svg" },
+    { name: "Lowe's", logo: "/logos/companies/lowes.svg" },
+    { name: "MTA", logo: "/logos/companies/mta.svg" },
+    { name: "BlockApps", logo: "/logos/companies/blockapps.png" },
+  ],
   stats: [
     { label: "Average Starting Salary", value: "$85K+" },
   ],
