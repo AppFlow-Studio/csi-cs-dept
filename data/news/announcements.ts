@@ -5,7 +5,8 @@ export type NewsCategory =
   | "Award"
   | "Research"
   | "Event"
-  | "Student Spotlight";
+  | "Student Spotlight"
+  | "Alumni News";
 
 export interface NewsItem {
   id: string;
@@ -13,6 +14,9 @@ export interface NewsItem {
   category: NewsCategory;
   date: string;
   image: string;
+  // Which part of the photo stays in view when the slideshow crops it to fit (CSS object-position).
+  // Default "center". Use e.g. "center 80%" to show more of the bottom when a face gets cut off.
+  imagePosition?: string;
   author?: string;
   link?: string;
 }

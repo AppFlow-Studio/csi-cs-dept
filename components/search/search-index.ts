@@ -20,6 +20,7 @@ import {
   featuredCareerLinks,
   careerLinks,
   clubs,
+  alumniIntro,
   campusLinks,
   helpDesk,
 } from '@/data/resources';
@@ -272,6 +273,18 @@ export function buildSearchIndex(): SearchableItem[] {
       iconName: section.tile.iconName,
       keywords: ['resource', 'student', 'support'],
     });
+  });
+
+  // === RESOURCES: Alumni card (opens a modal at the top of the page) ===
+  items.push({
+    id: 'resource-alumni',
+    title: alumniIntro.title,
+    subtitle: 'Resources',
+    description: alumniIntro.description,
+    category: 'resources',
+    href: '/resources#alumni',
+    iconName: 'GraduationCap',
+    keywords: ['alumni', 'graduates', 'mentor', 'volunteer', 'donate', 'giving', 'linkedin', 'contact form'],
   });
 
   // === RESOURCES: Individual Links ===

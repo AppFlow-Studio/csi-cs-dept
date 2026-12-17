@@ -126,6 +126,7 @@ export default function Footer() {
                             {/* Copyright */}
                             <div className="text-xs md:text-sm text-slate-400 text-center md:text-left">
                                 <p>© {currentYear} College of Staten Island, CUNY. All rights reserved.</p>
+                                <p className="mt-1">Website redesigned by Jay Chen</p>
                             </div>
 
                             {/* Social Links */}
